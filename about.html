@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обо мне — Лев, веб-дизайнер</title>
+<meta name="description" content="Лев — веб-дизайнер: как я работаю, что умею и почему со мной удобно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top" id="top">
+  <div class="top__in">
+    <a href="index.html" class="brand" aria-label="Лев — на главную">
+      <span class="brand__mark">Л.</span>
+      <span class="brand__word">веб-дизайн</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html" class="nav__a">Главная</a>
+      <a href="about.html" class="nav__a" aria-current="page">Обо мне</a>
+      <a href="index.html#works" class="nav__a">Портфолио</a>
+      <a href="index.html#reviews" class="nav__a">Отзывы</a>
+    </nav>
+    <a href="https://t.me/F0r3ver_more" target="_blank" rel="noopener noreferrer" class="cta cta--sm">Написать</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sect sect--first">
+    <div class="wrap about-page">
+
+      <div class="about-page__photo reveal">
+        <!-- ФОТО: сохрани свою фотографию как image/lev.jpg рядом с этим файлом
+             (создай папку image), и картинка появится сама.
+             Пока файла нет — показывается монограмма-заглушка. -->
+        <img src="image/lev.jpg" alt="Лев — веб-дизайнер" width="640" height="853" class="photo"
+             onerror="this.style.display='none'; document.getElementById('phFallback').style.display='flex';">
+        <div class="ph" id="phFallback" style="display:none" role="img" aria-label="Место для фотографии Льва">
+          <span class="ph__mono">Л</span>
+          <span class="ph__cap">положи фото в image/lev.jpg</span>
+        </div>
+      </div>
+
+      <div class="about-page__text">
+        <p class="eyebrow reveal">Обо мне</p>
+        <h1 class="sect__h reveal">Лев — веб-дизайнер</h1>
+        <div class="rule reveal" aria-hidden="true"><span></span></div>
+
+        <div class="about reveal reveal--d1">
+          <p>
+            Я делаю лендинги и сайты-визитки для людей и небольшого бизнеса.
+            Вёрстку — HTML и CSS — выучил самостоятельно, по документации
+            и живым проектам, и продолжаю учиться на каждом заказе.
+          </p>
+          <p>
+            Мне важно, чтобы сайт выглядел современно — не «как у всех
+            в конструкторе», а собранным под конкретного человека:
+            его дело, его цвета, его тон. Поэтому перед началом работы
+            я всегда расспрашиваю о задаче, а не сразу открываю редактор.
+          </p>
+          <p>
+            В работе использую ИИ-инструменты: рутинную часть вёрстки они
+            берут на себя, и проект двигается быстрее — а сэкономленное время
+            я трачу на дизайн, детали и правки по вашим замечаниям.
+          </p>
+          <p>
+            Главный принцип — постоянная связь. Вы видите черновики,
+            промежуточные версии и всегда знаете, на каком этапе проект.
+            Итоговый сайт не должен быть сюрпризом — он должен быть тем,
+            что вы обсуждали и одобрили.
+          </p>
+        </div>
+
+        <div class="facts reveal reveal--d2">
+          <div class="fact">
+            <p class="fact__k">Что делаю</p>
+            <p class="fact__v">Лендинги, сайты-визитки, доработки готовых страниц</p>
+          </div>
+          <div class="fact">
+            <p class="fact__k">Инструменты</p>
+            <p class="fact__v">HTML, CSS, JavaScript, ИИ-помощники</p>
+          </div>
+          <div class="fact">
+            <p class="fact__k">Как связаться</p>
+            <p class="fact__v"><a class="contact__v" href="https://t.me/F0r3ver_more" target="_blank" rel="noopener noreferrer">Telegram @F0r3ver_more</a></p>
+          </div>
+        </div>
+
+        <div class="hero__act reveal reveal--d2" style="margin-top:34px">
+          <a href="https://t.me/F0r3ver_more" target="_blank" rel="noopener noreferrer" class="cta">
+            Обсудить проект
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="index.html#works" class="link-quiet">Смотреть работы</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="brand__mark brand__mark--sm">Л.</span>
+    <p class="foot__p">Лев — веб-дизайнер · лендинги и сайты-визитки</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
