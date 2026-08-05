@@ -263,14 +263,18 @@ body{
   .works, .reviews{grid-template-columns:1fr;}
 }
 @media (max-width: 640px){
+  html{scroll-padding-top:118px;} /* шапка на мобильном выше — якоря не ныряют под неё */
   .sect{padding:60px 0;}
-  .hero{padding:40px 0 60px;}
-  .top__in{flex-wrap:wrap; gap:10px;}
-  .brand{width:100%;}
-  .nav{order:3; width:100%;}
+  .hero{padding:32px 0 60px;}
+  .top__in{flex-wrap:wrap; gap:8px 10px; padding:10px 16px;}
+  .brand{margin-right:0;}
+  .brand__word{display:none;}          /* компактный бренд: только монограмма */
   .cta--sm{margin-left:auto;}
+  .nav{order:3; width:100%; gap:0;}
+  .nav__a{font-size:14px; padding:9px 10px;}
   .rform__row{grid-template-columns:1fr;}
-  .photo, .ph{width:100%; max-width:320px; height:300px;}
+  .photo{width:100%; max-width:320px; height:auto;}
+  .ph{width:100%; max-width:320px; height:300px;}
 }
 
 /* миниатюра проекта в фирменных цветах самого проекта */
@@ -344,3 +348,33 @@ body{
 .fold__in{overflow:hidden; min-height:0;}
 .fold__in .works{padding-top:30px;}
 .fold-btn__label{pointer-events:none;}
+
+/* ---------- выпадающий выбор мессенджера ---------- */
+.pick{position:relative; display:inline-block;}
+.pick__btn{gap:9px;}
+.pick__btn svg{transition:transform .25s var(--ease);}
+.pick__btn[aria-expanded="true"] svg{transform:rotate(180deg);}
+.pick__menu{
+  position:absolute; top:calc(100% + 8px); left:0; z-index:30;
+  min-width:264px; padding:6px;
+  background:var(--panel); border:1px solid var(--bronze); border-radius:12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  opacity:0; transform:translateY(-6px); pointer-events:none;
+  transition:opacity .22s var(--ease), transform .22s var(--ease);
+}
+.pick.is-open .pick__menu{opacity:1; transform:none; pointer-events:auto;}
+.pick--end .pick__menu{left:auto; right:0;}
+.pick__item{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 12px; border-radius:9px; text-decoration:none;
+  color:var(--cream); min-height:48px;
+  transition:background .15s var(--ease);
+}
+.pick__item:hover{background:var(--bronze-dim);}
+.pick__ico{color:var(--bronze); display:flex; flex-shrink:0;}
+.pick__txt{display:flex; flex-direction:column; line-height:1.3;}
+.pick__txt b{font-size:15px;}
+.pick__txt small{color:var(--taupe); font-size:12.5px;}
+@media (max-width:640px){
+  .pick__menu{min-width:240px;}
+}

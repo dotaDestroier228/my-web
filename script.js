@@ -94,6 +94,31 @@ if (worksToggle) {
   if (location.hash === "#works") setWorks(true);
 }
 
+/* ---------- Выпадающий выбор мессенджера ---------- */
+const picks = [...document.querySelectorAll(".pick")];
+function closePicks(except) {
+  picks.forEach((p) => {
+    if (p !== except) {
+      p.classList.remove("is-open");
+      p.querySelector(".pick__btn").setAttribute("aria-expanded", "false");
+    }
+  });
+}
+picks.forEach((p) => {
+  const btn = p.querySelector(".pick__btn");
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = !p.classList.contains("is-open");
+    closePicks(p);
+    p.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+});
+document.addEventListener("click", () => closePicks());
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePicks();
+});
+
 /* ---------- Отзывы: отрисовка ---------- */
 const grid = document.getElementById("reviewsGrid");
 if (grid) {
